@@ -1,0 +1,67 @@
+app-id: io.github.akkirrai1337.Hibiki
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+base: org.electronjs.Electron2.BaseApp
+base-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: hibiki
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  # The app can save a backup or export its logs wherever the user points the file dialog.
+  - --filesystem=home
+  # Discord Rich Presence talks to the local Discord client over this socket.
+  - --filesystem=xdg-run/discord-ipc-0
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --talk-name=org.a11y.Bus
+  # Let Electron pick Wayland when the session runs on it, X11 otherwise.
+  - --env=ELECTRON_OZONE_PLATFORM_HINT=auto
+
+modules:
+  - name: hibiki
+    buildsystem: simple
+    only-arches:
+      - x86_64
+    build-commands:
+      # The upstream release is an electron-builder AppImage. Unpack it instead of running it:
+      # --appimage-extract is the AppImage runtime's own self-extract mode and needs no FUSE.
+      - chmod +x hibiki.AppImage
+      - ./hibiki.AppImage --appimage-extract
+      - mkdir -p /app/hibiki
+      - cp -a squashfs-root/. /app/hibiki/
+      # The AppImage's own launcher and desktop file are for the AppImage, not for Flatpak.
+      - rm -f /app/hibiki/AppRun /app/hibiki/*.desktop /app/hibiki/*.png /app/hibiki/.DirIcon
+      - install -Dm755 hibiki.sh /app/bin/hibiki
+      - install -Dm644 io.github.akkirrai1337.Hibiki.desktop /app/share/applications/io.github.akkirrai1337.Hibiki.desktop
+      - install -Dm644 io.github.akkirrai1337.Hibiki.metainfo.xml /app/share/metainfo/io.github.akkirrai1337.Hibiki.metainfo.xml
+      - install -Dm644 io.github.akkirrai1337.Hibiki-128.png /app/share/icons/hicolor/128x128/apps/io.github.akkirrai1337.Hibiki.png
+      - install -Dm644 io.github.akkirrai1337.Hibiki-512.png /app/share/icons/hicolor/512x512/apps/io.github.akkirrai1337.Hibiki.png
+    sources:
+      - type: file
+        url: https://github.com/akkirrai1337/hibiki/releases/download/v4.0.1/hibiki-v4.0.1-linux-x64.AppImage
+        sha256: 7fe5252a6bde8bc602bc0a8d4d032ca44e756ae127eadbc5fa61b395313da5b0
+        dest-filename: hibiki.AppImage
+        only-arches:
+          - x86_64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/akkirrai1337/hibiki/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name == "hibiki-v" + $version + "-linux-x64.AppImage") | .browser_download_url
+      - type: file
+        path: hibiki.sh
+      - type: file
+        path: io.github.akkirrai1337.Hibiki.desktop
+      - type: file
+        path: io.github.akkirrai1337.Hibiki.metainfo.xml
+      - type: file
+        path: icons/io.github.akkirrai1337.Hibiki-128.png
+      - type: file
+        path: icons/io.github.akkirrai1337.Hibiki-512.png

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=hibiki
+GenericName=Anime Client
+Comment=Browse anime sources and watch or download episodes
+Exec=hibiki %U
+Icon=io.github.akkirrai1337.Hibiki
+Terminal=false
+Type=Application
+Categories=AudioVideo;Video;Player;
+Keywords=anime;video;player;streaming;
+StartupNotify=true
+StartupWMClass=hibiki
+MimeType=x-scheme-handler/hibiki;

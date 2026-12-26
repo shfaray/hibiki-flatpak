@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.akkirrai1337.Hibiki</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>hibiki</name>
+  <summary>Anime client with installable sources and offline downloads</summary>
+
+  <developer id="io.github.akkirrai1337">
+    <name>akkirrai1337</name>
+  </developer>
+
+  <description>
+    <p>
+      hibiki is an anime client for browsing titles, keeping a personal library and
+      watching episodes with saved progress. Sources are connected through external
+      repositories; the app itself does not host or distribute content.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>Search, filter and sort anime from installable Aniyomi sources</li>
+      <li>Built-in player with HLS, DASH and MP4 support, opening/ending skip and Anime4K</li>
+      <li>Local library, watch history, statistics and achievements</li>
+      <li>AniList, MyAnimeList and Shikimori tracking</li>
+      <li>Offline episode downloads and LAN sync between devices</li>
+      <li>Interface in English, Russian, Ukrainian, Spanish, Portuguese, Indonesian and French</li>
+    </ul>
+    <p>
+      This Flatpak package is an unofficial community build. It is not affiliated with,
+      endorsed by, or supported by the hibiki developer.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">io.github.akkirrai1337.Hibiki.desktop</launchable>
+
+  <url type="homepage">https://akkirrai1337.github.io/hibiki/</url>
+  <url type="bugtracker">https://github.com/akkirrai1337/hibiki/issues</url>
+  <url type="vcs-browser">https://github.com/akkirrai1337/hibiki</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Home screen</caption>
+      <image type="source">https://raw.githubusercontent.com/akkirrai1337/hibiki/main/docs/screenshots/desktop-home.jpg</image>
+    </screenshot>
+    <screenshot>
+      <caption>Title page</caption>
+      <image type="source">https://raw.githubusercontent.com/akkirrai1337/hibiki/main/docs/screenshots/desktop-details.jpg</image>
+    </screenshot>
+    <screenshot>
+      <caption>Catalog</caption>
+      <image type="source">https://raw.githubusercontent.com/akkirrai1337/hibiki/main/docs/screenshots/desktop-catalog.jpg</image>
+    </screenshot>
+  </screenshots>
+
+  <releases>
+    <release version="4.0.1" date="2026-12-25"/>
+  </releases>
+
+  <content_rating type="oars-1.1"/>
+
+  <categories>
+    <category>AudioVideo</category>
+  </categories>
+
+  <keywords>
+    <keyword>anime</keyword>
+    <keyword>video</keyword>
+    <keyword>player</keyword>
+    <keyword>streaming</keyword>
+  </keywords>
+
+  <provides>
+    <binary>hibiki</binary>
+  </provides>
+</component>
