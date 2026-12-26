@@ -14,7 +14,7 @@ build:
 	$(BUILDER) --force-clean --user --default-branch=$(BRANCH) --repo=$(REPO_DIR) $(BUILD_DIR) $(MANIFEST)
 
 update-repo: build
-	flatpak build-update-repo --generate-static-deltas --prune $(REPO_DIR)
+	flatpak build-update-repo --generate-static-deltas --prune --prune-depth=1 $(REPO_DIR)
 
 pages: update-repo
 	rm -rf $(PAGES_DIR)
