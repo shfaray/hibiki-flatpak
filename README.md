@@ -53,10 +53,12 @@ flatpak remote-delete hibiki
 ```
 
 Репозиторий собирается и публикуется на GitHub Pages из этого репозитория. Workflow
+[`Check upstream release`](.github/workflows/check-upstream.yml) каждые два часа проверяет релизы
+upstream и при новой версии запускает сборку. Workflow
 [`Publish Flatpak repo`](.github/workflows/publish.yml):
 
 - пересобирает и публикует репозиторий при каждом пуше в `main`;
-- раз в неделю проверяет релизы upstream, обновляет манифест и публикует новую версию;
+- по запуску от проверки upstream обновляет манифест и публикует новую версию;
 - может быть запущен вручную через Actions.
 
 Репозиторий не подписан GPG: Flatpak отключает проверку подписи для этого remote. Обновления идут
@@ -148,7 +150,8 @@ rm -rf ~/.var/app/io.github.akkirrai1337.Hibiki
 3. Пересоберите и опубликуйте: `make pages`, затем пуш в `main`.
 
 `python3 scripts/check_upstream.py` делает шаги 1–2 автоматически по
-`update-manifest.json` из последнего релиза. Его запускает еженедельный workflow.
+`update-manifest.json` из последнего релиза. Его запускает workflow проверки upstream — каждые два
+часа, а при новой версии он же стартует сборку.
 
 ## Ограничения
 
