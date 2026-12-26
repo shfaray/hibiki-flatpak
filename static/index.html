@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hibiki — неофициальный Flatpak-репозиторий</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0e1116;
+      --panel: #171c24;
+      --line: #2a3240;
+      --text: #e8ecf3;
+      --muted: #9aa7b8;
+      --accent: #7cc4ff;
+      --warn: #ffb86b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 500px at 15% -10%, #1b2a3d 0%, transparent 60%),
+        radial-gradient(700px 400px at 100% 0%, #2a1b2d 0%, transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main {
+      width: min(760px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 64px 0 80px;
+    }
+    .badge {
+      display: inline-block;
+      margin: 0 0 18px;
+      padding: 4px 10px;
+      border: 1px solid #5b4525;
+      border-radius: 999px;
+      color: var(--warn);
+      background: #2a2115;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 8vw, 72px);
+      line-height: 1;
+      letter-spacing: -.04em;
+    }
+    .lead {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 60ch;
+    }
+    .warning {
+      margin: 28px 0 36px;
+      padding: 14px 16px;
+      border: 1px solid #5b4525;
+      border-radius: 12px;
+      background: #241d13;
+      color: #f3d9b5;
+      font-size: 14px;
+    }
+    h2 {
+      margin: 36px 0 12px;
+      font-size: 18px;
+      letter-spacing: -.01em;
+    }
+    pre {
+      margin: 0;
+      padding: 16px 18px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+      font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    code { color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .note {
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="badge">unofficial</p>
+    <h1>hibiki</h1>
+    <p class="lead">
+      Неофициальный Flatpak-репозиторий аниме-клиента
+      <a href="https://github.com/akkirrai1337/hibiki">hibiki</a>.
+      Обновления приходят через обычный <code>flatpak update</code>.
+    </p>
+
+    <div class="warning">
+      Это неофициальная сборка. Она не связана с автором hibiki, не одобрена и не
+      поддерживается им. Ошибки приложения репортите в upstream, проблемы упаковки —
+      в <a href="https://github.com/shfaray/hibiki-flatpak/issues">этот репозиторий</a>.
+    </div>
+
+    <h2>Подключить репозиторий</h2>
+    <pre><code>flatpak remote-add --if-not-exists hibiki \
+  https://shfaray.github.io/hibiki-flatpak/hibiki.flatpakrepo
+
+flatpak install hibiki io.github.akkirrai1337.Hibiki</code></pre>
+
+    <h2>Обновление</h2>
+    <pre><code>flatpak update</code></pre>
+
+    <h2>Удаление</h2>
+    <pre><code>flatpak uninstall io.github.akkirrai1337.Hibiki
+flatpak remote-delete hibiki</code></pre>
+
+    <p class="note">
+      Репозиторий не подписан GPG: Flatpak отключает проверку подписи для этого
+      remote. Целостность обновлений держится на HTTPS и защите GitHub-аккаунта.
+    </p>
+
+    <footer>
+      <a href="https://github.com/shfaray/hibiki-flatpak">Исходники упаковки</a>
+      · <a href="https://github.com/akkirrai1337/hibiki">Автор hibiki</a>
+      · GPL-3.0-only
+    </footer>
+  </main>
+</body>
+</html>

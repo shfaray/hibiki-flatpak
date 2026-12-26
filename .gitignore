@@ -1,4 +1,6 @@
 build-dir/
 repo/
+public/
 .flatpak-builder/
 *.flatpak
+__pycache__/

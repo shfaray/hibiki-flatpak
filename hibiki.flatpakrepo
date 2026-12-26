@@ -1,0 +1,7 @@
+[Flatpak Repo]
+Title=hibiki (unofficial)
+Url=https://shfaray.github.io/hibiki-flatpak/repo/
+Homepage=https://github.com/shfaray/hibiki-flatpak
+Comment=Unofficial Flatpak builds of the hibiki anime client
+Description=Unofficial Flatpak repository for hibiki. Not affiliated with or supported by the upstream developer.
+Icon=https://raw.githubusercontent.com/akkirrai1337/hibiki/main/docs/hibiki-round.svg

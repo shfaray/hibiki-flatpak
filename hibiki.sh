@@ -1,4 +1,5 @@
 #!/bin/sh
+# Installed as /app/bin/hibiki by the Flatpak build.
 # Launcher for the Electron build unpacked from the upstream AppImage.
 set -eu
 

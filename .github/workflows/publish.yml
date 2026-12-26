@@ -1,0 +1,138 @@
+name: Publish Flatpak repo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly check for a new upstream release (Monday 06:00 UTC).
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Пересобрать и опубликовать без нового релиза
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      build: ${{ steps.decide.outputs.build }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Check upstream release
+        id: upstream
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/check_upstream.py
+
+      - name: Decide whether to build
+        id: decide
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event_name }}" = "pull_request" ]; then
+            build=true
+          elif [ "${{ steps.upstream.outputs.updated }}" = "true" ] || [ "${{ inputs.force }}" = "true" ]; then
+            build=true
+          else
+            build=false
+            echo "No new upstream release; nothing to publish." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+
+      - name: Install Flatpak
+        if: steps.decide.outputs.build == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+
+      - name: Add Flathub
+        if: steps.decide.outputs.build == 'true'
+        run: |
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y flathub \
+            org.freedesktop.Sdk//26.08 \
+            org.electronjs.Electron2.BaseApp//26.08
+
+      - name: Build and prepare Pages
+        if: steps.decide.outputs.build == 'true'
+        run: make BUILDER=flatpak-builder pages
+
+      - name: Build bundle
+        if: steps.decide.outputs.build == 'true'
+        run: make bundle-repo
+
+      - name: Upload bundle
+        if: steps.decide.outputs.build == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: hibiki-flatpak
+          path: io.github.akkirrai1337.Hibiki.flatpak
+          compression-level: 0
+
+      - name: Configure Pages
+        if: steps.decide.outputs.build == 'true' && github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        if: steps.decide.outputs.build == 'true' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    name: Deploy repository
+    needs: build
+    if: needs.build.outputs.build == 'true' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+      - name: Check out for the manifest update
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Update packaging files
+        id: upstream
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git pull --rebase origin main
+          python3 scripts/check_upstream.py
+
+      - name: Commit upstream update
+        if: steps.upstream.outputs.updated == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add io.github.akkirrai1337.Hibiki.yml \
+                  io.github.akkirrai1337.Hibiki.metainfo.xml \
+                  README.md
+          git commit -m "chore: обновить hibiki до ${{ steps.upstream.outputs.version }}"
+          git push
