@@ -69,7 +69,7 @@ flatpak remote-delete hibiki
 он сам подтянет SDK. Если в системе есть обычный `flatpak-builder`, см. вариант ниже.
 
 ```sh
-git clone git@github.com:shfaray/hibiki-flatpak.git
+git clone https://github.com/shfaray/hibiki-flatpak.git
 cd hibiki-flatpak
 
 flatpak install --user -y flathub org.flatpak.Builder \
