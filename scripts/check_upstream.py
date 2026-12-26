@@ -27,7 +27,9 @@ def fetch(url: str) -> bytes:
         },
     )
     token = os.environ.get("GITHUB_TOKEN")
-    if token:
+    # Only the API needs the token. Release assets redirect to another host, and the
+    # token must not follow them there.
+    if token and url.startswith("https://api.github.com/"):
         request.add_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(request, timeout=60) as response:
         return response.read()
