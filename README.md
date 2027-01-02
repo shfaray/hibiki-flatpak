@@ -23,7 +23,7 @@ client ID для AniList, MyAnimeList и Shikimori. Сборка из исход
 | | |
 |---|---|
 | App ID | `io.github.akkirrai1337.Hibiki` |
-| Версия | 4.0.3 |
+| Версия | 4.1.0 |
 | Архитектура | x86_64 |
 | Runtime | `org.freedesktop.Platform` 26.08 |
 | Base | `org.electronjs.Electron2.BaseApp` 26.08 |

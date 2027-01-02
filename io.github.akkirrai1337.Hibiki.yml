@@ -45,8 +45,8 @@ modules:
       - install -Dm644 io.github.akkirrai1337.Hibiki-512.png /app/share/icons/hicolor/512x512/apps/io.github.akkirrai1337.Hibiki.png
     sources:
       - type: file
-        url: https://github.com/akkirrai1337/hibiki/releases/download/v4.0.3/hibiki-v4.0.3-linux-x64.AppImage
-        sha256: b2294347e88d5502ee209f6bd86881c626b174e1b0721decc11af9ebb3e004e9
+        url: https://github.com/akkirrai1337/hibiki/releases/download/v4.1.0/hibiki-v4.1.0-linux-x64.AppImage
+        sha256: 407a4924a0e0088805377caac91dcc0c5d9750b8d69f51989ca1b1ad7c254730
         dest-filename: hibiki.AppImage
         only-arches:
           - x86_64
